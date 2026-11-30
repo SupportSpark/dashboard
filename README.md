@@ -1,361 +1,365 @@
-# NetBird 仪表盘 · 简体中文本地化分支
+# NetBird Dashboard · 简体中文本地化
 
-[NetBird](https://github.com/netbirdio/netbird) 管理面板的前端。本仓库是
-[`netbirdio/dashboard`](https://github.com/netbirdio/dashboard) 的 fork，在完全保留上游代码的
-前提下加了一层简体中文界面。
+面向自托管 NetBird 的社区中文仪表盘。
 
-无需改服务端，无需重新编译 NetBird，装一个容器即可。
+本仓库基于官方 [`netbirdio/dashboard`](https://github.com/netbirdio/dashboard)，在 `i18n-zh` 分支上增加简体中文界面，同时完整保留英文界面和上游功能。它不是 NetBird 官方发行版，也不修改 NetBird 服务端。
 
-| 项目 | 值 |
-| --- | --- |
-| 当前同步的上游版本 | `v2.100.0`（`d1895566`） |
-| 与上游 `main` 的差异 | **0 落后 / 117 领先**（领先部分全部是本地化） |
-| 镜像 | `ghcr.io/supportspark/dashboard:zh-latest` |
-| 支持架构 | `linux/amd64`、`linux/arm64` |
-| 公开性 | 镜像公开，拉取不需要登录 GHCR |
-| 许可证 | AGPL-3.0（与上游一致） |
-| 技术栈 | Next.js 16.4.6 · React 19.3.1 · Tailwind CSS v4.3 · next-intl 4.14 · React Flow |
+## 特性
 
-> 安装细节、慢网络绕行、自己维护一份的完整步骤见
-> **[docs/INSTALL-ZH.md](docs/INSTALL-ZH.md)**；同步机制与冲突处理规则见
-> **[docs/I18N-SYNC.md](docs/I18N-SYNC.md)**；术语对照见
-> **[docs/I18N-GLOSSARY.md](docs/I18N-GLOSSARY.md)**。
+- **中英双语**：可在右上角语言菜单或「设置 → 语言」切换，选择会持久化到浏览器。
+- **无需改服务端**：只替换 dashboard 容器，`netbird-server`、Traefik、ACME 保持原样。
+- **预构建镜像**：支持 `linux/amd64` 和 `linux/arm64`，无需本地编译。
+- **跟随上游**：保留上游逻辑、功能与修复，本地化层只增加翻译接线和文案目录。
+- **零中断部署**：附带经过实际验证的容器切换脚本，避免升级时出现短暂 404/502。
+- **自动质量门禁**：CI 检查中英文目录一致性、翻译 key、消息渲染、依赖完整性并构建镜像。
 
----
+## 快速信息
 
-## 一、这个分支是什么
+| 项目         | 值                                                              |
+| ------------ | --------------------------------------------------------------- |
+| 官方上游     | [`netbirdio/dashboard`](https://github.com/netbirdio/dashboard) |
+| 默认分支     | `i18n-zh`                                                       |
+| 上游镜像分支 | `main`（内容与上游保持一致）                                    |
+| 中文镜像     | `ghcr.io/supportspark/dashboard:zh-latest`                      |
+| 支持架构     | `linux/amd64`、`linux/arm64`                                    |
+| 技术栈       | Next.js 16 · React 19 · Tailwind CSS 4 · next-intl              |
+| 许可证       | AGPL-3.0                                                        |
 
-仓库只有两个长期分支，职责互不重叠：
-
-| 分支 | 角色 | 是否可直接部署 |
-| --- | --- | --- |
-| `main` | 上游 `netbirdio/dashboard` 的纯净镜像，逐字节一致，只做快进 | 可以，但没有中文 |
-| **`i18n-zh`** | **默认分支**，上游代码 + 中文本地化层 | 可以，中文界面 |
-
-`i18n-zh` 的改动**只有两类**：`useTranslations()` 接线和 `en.ts` / `zh.ts` 两份目录。
-逻辑、结构、新功能、重构、bug 修复一律照抄上游。这条规则是硬约束，它保证：
-
-- 上游每次发版都能低摩擦合入；
-- 出问题时可以直接切回官方镜像比对，不怀疑"是不是魔改过"。
-
-默认分支之所以设在 `i18n-zh`，是因为 GitHub 只在默认分支上运行 `schedule` 触发的
-工作流——定时同步要真正跑起来，只能这样。
-
----
-
-## 二、翻译覆盖了什么
-
-**已覆盖**：仪表盘容器内渲染的全部界面，包括侧边栏、节点与用户管理、访问控制策略、
-网络与路由、DNS、反向代理、Agent Network、集成与设置、活动日志、空状态、表单校验
-提示、tooltip、无障碍标签，以及时间格式（中文界面下绝对时间显示为
-`2026年11月20日 21:10`，相对时间显示"3 天前"）。
-
-**未覆盖**，且**不在本仓库能解决的范围**内：
-
-| 页面 | 原因 |
-| --- | --- |
-| 登录页 `/oauth2/auth/local/login` | 由 `netbirdio/netbird-server` 服务端渲染，文案编译在其二进制里 |
-| 退出登录页 `/oauth2/logout` | 同上 |
-
-这两页属于另一个容器。要翻译它们得改 NetBird 服务端，不属于本 fork 的职责。
-
-**语言切换**：右上角地球图标，或「设置 → 语言」。选择记在 `NEXT_LOCALE` cookie 里，
-优先级是 cookie → 浏览器语言 → 默认值。英文是原始界面，随时可切回。
-
----
-
-## 三、安装
+## 部署
 
 ### 前置条件
 
-- 已用官方 compose 部署过 NetBird（`/opt/netbird` 下有 `docker-compose.yml` 和
-  `dashboard.env`）；
-- 能访问 `ghcr.io`。若所在网络拉取极慢，看第四节。
+服务器上已经有一套可运行的官方 NetBird 自托管环境，通常位于 `/opt/netbird`，并包含：
 
-### 步骤
+```text
+/opt/netbird/docker-compose.yml
+/opt/netbird/dashboard.env
+```
+
+中文镜像复用现有 `dashboard.env`，不需要修改 API 地址、OIDC 或证书配置。
+
+### 首次安装
 
 ```bash
 cd /opt/netbird
 
-# 1. 取覆盖文件
-curl -fsSLO https://raw.githubusercontent.com/SupportSpark/dashboard/i18n-zh/docker-compose.i18n.yml
+curl -fsSLO \
+  https://raw.githubusercontent.com/SupportSpark/dashboard/i18n-zh/docker-compose.i18n.yml
 
-# 2. 用主 compose + 覆盖文件启动 dashboard
-docker compose -f docker-compose.yml -f docker-compose.i18n.yml up -d dashboard
+docker compose \
+  -f docker-compose.yml \
+  -f docker-compose.i18n.yml \
+  pull dashboard
+
+docker compose \
+  -f docker-compose.yml \
+  -f docker-compose.i18n.yml \
+  up -d dashboard
 ```
 
-覆盖文件只替换 `dashboard` 服务的镜像，`traefik`、`acme`、`netbird-server` 保持原样；
-网络与 label 沿用主 compose，路由行为不变。
+打开管理面板后，在右上角选择「中文」。
 
-打开面板，点右上角地球图标选择「简体中文」。
+`docker-compose.i18n.yml` 只覆盖 `dashboard` 服务，并增加 Traefik 重试、主动健康检查和容器健康检查。
+
+### 零中断升级
+
+普通 `docker compose up -d dashboard` 会先停止旧容器，再启动新容器，期间可能短暂没有可用后端。升级建议使用仓库中的零中断脚本：
+
+```bash
+cd /opt/netbird
+
+curl -fsSLO \
+  https://raw.githubusercontent.com/SupportSpark/dashboard/i18n-zh/tools/zero-downtime-deploy.sh
+
+chmod +x zero-downtime-deploy.sh
+
+DEPLOY_URL=https://dashboard.example.com/peers \
+  ./zero-downtime-deploy.sh
+```
+
+把 `https://dashboard.example.com/peers` 替换为你的实际管理地址。脚本会：
+
+1. 拉取新镜像并确认版本；
+2. 用旧容器的网络、环境变量和 Traefik label 启动临时备用容器；
+3. 通过 Compose 重建正式容器；
+4. 确认新容器健康且公共路由持续返回 200；
+5. 等待 Traefik 完成切换后移除临时容器。
+
+重复执行是安全的；如果目标版本已经运行，脚本会直接退出。
 
 ### 回滚到官方英文版
 
 ```bash
-docker compose up -d dashboard        # 只带主 compose 文件即可
+cd /opt/netbird
+docker compose up -d dashboard
 ```
 
-### 升级到新版本
+这条命令只使用主 `docker-compose.yml`。如果你的主 Compose 文件中的 dashboard 镜像已被修改，请先恢复为官方镜像。
+
+### GHCR 拉取缓慢
+
+Docker 支持断点续传，可以重试：
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.i18n.yml pull dashboard
-docker compose -f docker-compose.yml -f docker-compose.i18n.yml up -d dashboard
+for i in 1 2 3 4 5; do
+  docker pull ghcr.io/supportspark/dashboard:zh-latest && break
+  sleep 5
+done
 ```
 
-> **升级后请硬刷新**（`Ctrl+Shift+R` / `Cmd+Shift+R`）。版本号在构建时被写进 JS
-> bundle，已经打开的页面不会自己去问服务器要新版本，会一直显示旧号。
-
----
-
-## 四、拉取慢怎么办（中国大陆常见）
-
-GHCR 的国际链路经常只有十几到几十 KB/s，一个镜像可能拉半小时以上。三种办法，
-按推荐顺序：
-
-**1) 断点续传**——Docker 会保留已下载的层，直接重跑 pull 即可，不用清缓存。
-
-**2) 换时段**——实测同一台机器不同时段能从 14 KB/s 波动到 177 KB/s。
-
-**3) 在有速度的机器上构建/导出再搬运**：
+也可以在可快速访问 GHCR 的机器上导出镜像：
 
 ```bash
-# 有速度的机器
-git clone https://github.com/SupportSpark/dashboard.git
-cd dashboard && git checkout i18n-zh
-docker build -f docker/Dockerfile -t netbird-dashboard-zh:local .
-docker save netbird-dashboard-zh:local | gzip > zh.tar.gz
+# 有能力拉取镜像的机器
+docker pull --platform linux/amd64 \
+  ghcr.io/supportspark/dashboard:zh-latest
+docker save ghcr.io/supportspark/dashboard:zh-latest \
+  | gzip > dashboard-zh.tar.gz
 
 # 目标服务器
-gunzip -c zh.tar.gz | docker load
-# 然后把 docker-compose.i18n.yml 里的 image 改成 netbird-dashboard-zh:local
+gunzip -c dashboard-zh.tar.gz | docker load
 ```
 
-公共镜像加速站（DaoCloud、南大等）对本镜像无效，它们只转发白名单内的镜像。
+导入后继续执行零中断升级脚本即可。
 
----
+## 配置
 
-## 五、自己构建镜像
+### 服务器配置
+
+容器读取现有的 `dashboard.env`。关键变量包括：
+
+```dotenv
+NETBIRD_MGMT_API_ENDPOINT=https://netbird.example.com
+AUTH_AUTHORITY=https://netbird.example.com/oauth2
+AUTH_CLIENT_ID=netbird-dashboard
+```
+
+不要提交真实的 `dashboard.env`、客户端密钥或证书私钥。
+
+### 语言选择
+
+语言解析顺序为：
+
+```text
+NEXT_LOCALE cookie -> 浏览器语言 -> 默认语言（en）
+```
+
+中文选择会保存一年。清除 `NEXT_LOCALE` cookie 或切换浏览器语言后刷新页面，即可重新触发自动检测。
+
+## 本地开发
+
+需要 Node.js 24 或更高版本。
 
 ```bash
 git clone https://github.com/SupportSpark/dashboard.git
 cd dashboard
 git checkout i18n-zh
-docker build -f docker/Dockerfile -t netbird-dashboard-zh:local .
+npm ci
+npm run dev
 ```
 
-镜像内的版本号由 `NEXT_PUBLIC_DASHBOARD_VERSION` 决定。官方镜像由
-`.github/workflows/build-localized.yml` 自动构建：它取**可达的最高版本 tag** 加提交短
-哈希（例如 `2.98.0+2ef1b69`），推成 `zh-latest`。若手工构建不传这个变量，侧边栏会
-显示 `development`。
+开发服务器位于 <http://localhost:3000>。
 
----
-
-## 六、本地开发
+开发环境读取仓库根目录的 `.local-config.json`。可复制 `config.json` 后把占位符替换为实际值：
 
 ```bash
-npm install
-npm run dev          # http://localhost:3000
+cp config.json .local-config.json
 ```
 
-开发环境读取仓库根目录的 **`.local-config.json`**（`tsconfig.json` 把 `@/config/local`
-映射到它；生产构建则映射到 `config.json`）。内容形如 `config.json`，把
-`$NETBIRD_MGMT_API_ENDPOINT`、`$AUTH_AUTHORITY` 这类占位符换成真实值。CI 里会写一个
-`{}` 占位，所以本地至少要有一份可用配置才能登入。
+至少需要配置：
 
-常用脚本：
-
-| 命令 | 作用 |
-| --- | --- |
-| `npm run dev` | 开发服务器（3000） |
-| `npm run build` | 生产构建（静态导出到 `out/`） |
-| `npm run test:unit` | 单元测试（Vitest） |
-| `npm run test:i18n` | 语言探测断言（独立脚本，不在 vitest 收集范围内） |
-| `npm run test` | 端到端测试（Playwright，需先 `npm run test:setup` 起 Docker 环境） |
-| `npm run storybook` | Storybook（6006） |
-| `npm run test:visual` | 视觉回归 |
-
-> 注意：`npm run lint` 会报出大量与本地化改动无关的既有错误（上游 ESLint 配置与本仓库
-> 现状不匹配），不要拿它当门禁；类型检查请用
-> `node node_modules/typescript/bin/tsc --noEmit` 或 `npm run build`。
-
----
-
-## 七、翻译是怎么组织的
-
-```
-src/i18n/
-├── messages/en.ts     # 英文目录（同时也是类型来源）
-├── messages/zh.ts     # 中文目录，必须与 en.ts 键完全相同
-├── global.d.ts        # 从 en.ts 推导全局 IntlMessages 类型
-├── config.ts          # 支持的语言、默认语言、cookie 名
-├── detection.ts       # cookie → 浏览器语言 → 默认值
-├── request.ts         # next-intl 的 request 配置
-└── detection.test.ts
-```
-
-规则只有三条，但都是硬的：
-
-1. **`en.ts` 与 `zh.ts` 必须同增同改**。`global.d.ts` 从 `en.ts` 推导 `IntlMessages`，
-   所以 `en.ts` 有、`zh.ts` 没有的键会让 `tsc` 直接失败。
-2. **新增文案走片段文件**：把键值写进 `i18n-fragments/<名字>.json`，然后
-   `node tools/merge-i18n-fragments.mjs`。合并器是加法式的，遇到"同键不同值"会报错而
-   不是悄悄覆盖。
-3. **改已有键的值**（例如上游改了英文措辞）直接改 `en.ts` / `zh.ts`，不要新建同名片段。
-
-非 React 场景（工具函数、非组件模块）不要硬塞 hook，按已有惯例接一个可选翻译器参数：
-
-```ts
-export function formatDenyReason(
-  reason: string | undefined,
-  t?: (key: string, values?: any) => string,
-): string {
-  // 有 t 走目录，没有 t 返回英文字面量——上游的测试因此保持绿色
+```json
+{
+  "apiOrigin": "https://netbird.example.com",
+  "authAuthority": "https://netbird.example.com/oauth2",
+  "authClientId": "netbird-dashboard",
+  "redirectURI": "https://dashboard.example.com",
+  "silentRedirectURI": "https://dashboard.example.com/silent-renew"
 }
 ```
 
-这个模式（`formatDenyReason`、`formatErrorReason`）的好处是：上游测试不传 `t` 也能跑，
-我们的界面有 `t` 时走中文。
+实际字段以仓库根目录的 `config.json` 为准。`.local-config.json` 已被 Git 忽略，不要提交任何密钥。
 
----
+### 常用命令
 
-## 八、质量门禁
+| 命令                 | 作用                         |
+| -------------------- | ---------------------------- |
+| `npm run dev`        | 启动开发服务器               |
+| `npm run build`      | 生产构建并静态导出到 `out/`  |
+| `npx tsc --noEmit`   | TypeScript 类型检查          |
+| `npm run test:unit`  | Vitest 单元测试              |
+| `npm run test:i18n`  | 语言检测与持久化断言         |
+| `npm run test:setup` | 启动 Playwright 所需测试环境 |
+| `npm run test`       | Playwright 端到端测试        |
+| `npm run storybook`  | 启动 Storybook               |
 
-这些检查全部接进了 CI（`.github/workflows/i18n-parity.yml`），本地也建议跑一遍：
+Windows 下若单元测试提示缺少 `sed`，请在 Git Bash 中运行 `npm run test:unit`。
 
-```bash
-node node_modules/typescript/bin/tsc --noEmit       # 类型（含 zh.ts 缺键）
-npm run test:unit                                   # 单元测试
-npm run build                                       # 生产构建 + 静态导出
-node tools/check-catalog-parity.mjs .               # en/zh 键一致性
-node tools/check-translation-keys.mjs               # t("key") 是否都能在绑定命名空间解析
-node tools/check-message-rendering.mjs              # 消息编排 + t.rich 标签齐备
-node tools/check-indentation.mjs .                  # 禁止 Tab 缩进
-node tools/find-dropped-upstream-code.mjs           # 合并时是否丢了上游代码
-pwsh -File tools/check-merge-integrity.ps1          # 冲突标记、i18n 接线、依赖完整性
+## 项目结构
+
+```text
+src/i18n/
+├── messages/en.ts       # 英文目录，同时是 IntlMessages 类型来源
+├── messages/zh.ts       # 中文目录，必须与 en.ts 结构一致
+├── config.ts            # 语言列表、默认语言、cookie 与时区
+├── detection.ts         # cookie 和浏览器语言检测
+├── request.ts           # next-intl 构建配置
+└── global.d.ts          # 全局翻译 key 类型
+
+src/contexts/LocaleProvider.tsx     # 运行时语言 Provider
+src/components/ui/LocaleSwitcher.tsx # 语言切换器
 ```
 
-还有一个**只报告不失败**的工具，用来找漏翻：
+### 分支模型
 
-```bash
-node tools/check-english-fidelity.mjs     # 列出仍以英文渲染的界面文字
+| 分支      | 用途                              |
+| --------- | --------------------------------- |
+| `main`    | 官方上游内容的纯净镜像            |
+| `i18n-zh` | 默认分支，上游代码 + 中文本地化层 |
+
+不要在 `main` 上开发。所有中文改动、CI 和部署工具都在 `i18n-zh`。
+
+## 翻译维护
+
+### 基本原则
+
+1. 上游负责逻辑、结构、功能、重构和 bug 修复。
+2. 本地化层只负责 `useTranslations()` 接线和 `en.ts` / `zh.ts` 文案。
+3. 上游新增的界面文字必须同时加入英文与中文目录。
+4. 不要在模块顶层调用 `useTranslations()`；表格列等模块级数据结构应改为接收翻译函数的工厂函数。
+
+### 新增或修改文案
+
+直接修改已有 key 的值时，同时更新：
+
+```text
+src/i18n/messages/en.ts
+src/i18n/messages/zh.ts
 ```
 
-它会报出一批误报（JSX 表达式与 ICU 消息的比对限制造成），看趋势而不是看绝对值。
+批量新增文案时，建议先写 `i18n-fragments/<name>.json`，再由单个维护者执行：
 
-`tools/` 下另有若干一次性审计脚本（`audit-cjk-layout.mjs`、`find-hardcoded-english.mjs`、
-`find-dead-keys.mjs` 等），用于排查排版、硬编码文案和死键。
+```bash
+node tools/merge-i18n-fragments.mjs
+```
 
----
+片段格式：
 
-## 九、跟进上游
+```json
+{
+  "users": {
+    "exampleLabel": {
+      "en": "Example label",
+      "zh": "示例标签"
+    }
+  }
+}
+```
 
-### 手动
+术语以 [docs/I18N-GLOSSARY.md](docs/I18N-GLOSSARY.md) 为准。
+
+### 本地化检查
+
+```bash
+node tools/check-catalog-parity.mjs .
+node tools/check-translation-keys.mjs
+node tools/check-message-rendering.mjs
+node tools/check-indentation.mjs .
+node tools/check-fork-deps.mjs .
+node tools/find-dropped-upstream-code.mjs
+pwsh -File tools/check-merge-integrity.ps1
+```
+
+只生成报告、不作为硬门禁的扫描工具：
+
+```bash
+node tools/find-hardcoded-english.mjs
+node tools/check-english-fidelity.mjs
+node tools/classify-remaining.mjs
+```
+
+## 跟进上游
+
+### 自动同步
+
+[`sync-upstream.yml`](.github/workflows/sync-upstream.yml) 每天检查上游最新 release tag：
+
+- 翻译目录冲突时保留本地中文目录；
+- 其余文件发生冲突时中止合并并报告，不自动猜测；
+- 合并后必须通过构建与本地化检查才会推送。
+
+推送完成后，[`build-localized.yml`](.github/workflows/build-localized.yml) 会重建并推送多架构镜像。
+
+### 手动同步
 
 ```bash
 git fetch upstream --tags
-git merge upstream/main          # 在 i18n-zh 上
+git switch i18n-zh
+git merge upstream/main
 ```
 
-### 自动
+解决冲突时遵循同一原则：**上游赢在一切非翻译内容，只在调用点恢复 `t()` 与中文文案。**
 
-`.github/workflows/sync-upstream.yml` 定时尝试把上游新的 release tag 合进 `i18n-zh`。
-合得上就推，合不上就**中止并在运行摘要里报告**，不猜、不硬合。
+完整的自动化流程、冲突类型和历史处理记录见 [docs/I18N-SYNC.md](docs/I18N-SYNC.md)。
 
-### 冲突怎么解
+## CI 与验证
 
-上游赢在一切非翻译物：
+提交到 `i18n-zh` 后，以下工作流会自动运行：
 
-| 上游改了什么 | 我们怎么办 |
-| --- | --- |
-| 新增/重构 JSX、props、逻辑、className | 照抄上游 |
-| 同一行里既有文案又有改动 | 取上游结构 + 保留 `t()` |
-| 删掉了某段 UI | 让它删，连同我们的 `t()` 一起 |
-| 改了 props 名（`label` → `text`） | 用上游的名字，值仍用 `t()` |
-| 导入冲突 | 取并集，再删掉解析后不再使用的 |
-| **新增**一句文案 | 这是唯一需要我们来做的：加 key + 翻译 |
+- [`i18n-parity.yml`](.github/workflows/i18n-parity.yml)：目录一致性、翻译 key、消息渲染、缩进与依赖检查。
+- [`build-localized.yml`](.github/workflows/build-localized.yml)：生产构建并推送 GHCR 镜像。
+- [`unit-tests.yml`](.github/workflows/unit-tests.yml)：上游单元测试。
 
-`docs/I18N-SYNC.md` 里有完整的冲突类型清单和历史上的判断记录。
-
----
-
-## 十、部署与运维工具
-
-仓库里带了几个本分支特有的运维脚本，都是在真实环境跑过的：
-
-| 文件 | 作用 |
-| --- | --- |
-| `tools/zero-downtime-deploy.sh` | 覆盖式重建 dashboard，验证新容器健康后再切，失败回滚 |
-| `tools/vps-auto-update.sh` | 每小时检查上游 release，自动升级 server/dashboard，健康检查不过自动回退 |
-| `tools/netbird-auto-update.service` / `.timer` | 上面脚本的 systemd 单元 |
-| `docker-compose.i18n.yml` | 覆盖文件，额外加了 Traefik 重试中间件与主动健康探测 |
-
-零中断的关键在两个 label：`retry.attempts`（注意不是 `retries`，写错会导致整个
-router 被丢弃、全站 404）和 `loadbalancer.healthcheck`。细节写在覆盖文件的注释里。
-
----
-
-## 十一、常见问题
-
-**升级后侧边栏还显示旧版本号？**
-bundle 没换。硬刷新，或关掉标签页重开。版本号是构建时常量，运行期不会重新查询。
-
-**侧边栏显示 `development`？**
-镜像构建时没传 `NEXT_PUBLIC_DASHBOARD_VERSION`。自己构建时加上即可。
-
-**版本号比上游 release 低一档？**
-构建发生在打 tag 之前。上游可能在你合并之后才发布同一个提交的 tag；重新构建一次就会
-跟上（版本号取自构建那一刻存在的最高可达 tag）。
-
-**界面还是英文？**
-点地球图标切换；或清掉 `NEXT_LOCALE` cookie 让它重新探测；或检查浏览器语言。
-
-**某些功能菜单看不到？**
-EDR/MDM 集成、SCIM、流量事件、事件流等需要 NetBird 商业许可，社区版服务端本身没有
-这些端点，与语言无关。排查记录见 [docs/LICENSE-GATE-MAP.md](docs/LICENSE-GATE-MAP.md)。
-
-**登录页是英文，能翻译吗？**
-不能——那是 `netbird-server` 服务端渲染的，不在本仓库范围内（见第二节）。
-
----
-
-## 十二、上游信息
-
-- 上游仓库：[netbirdio/dashboard](https://github.com/netbirdio/dashboard)
-- 托管版：<https://app.netbird.io/>
-- NetBird 主仓库：[netbirdio/netbird](https://github.com/netbirdio/netbird)
-
-### 反馈
-
-上游采用「先讨论、后 issue」的流程，本 fork 沿用同一渠道：
-
-| 想做什么 | 去哪里 |
-| --- | --- |
-| 报告 bug、回归、异常行为 | [Issue Triage](https://github.com/netbirdio/netbird/discussions/new?category=issue-triage) |
-| 提需求、聊想法 | [Ideas & Feature Requests](https://github.com/netbirdio/netbird/discussions/new?category=ideas-feature-requests) |
-| 问部署、配置、自托管 | [Q&A / Support](https://github.com/netbirdio/netbird/discussions/new?category=q-a-support) |
-| 报告安全漏洞 | [Security policy](https://github.com/netbirdio/netbird/security/policy)，不要公开发帖 |
-
-**翻译问题**（错译、漏译、措辞别扭）请直接在本仓库开 issue，并附上页面路径、
-界面语言和截图。
-
-### 上游技术栈
-
-Next.js · React · Tailwind CSS · [React Flow](https://reactflow.dev/)（控制中心拓扑图）·
-next-intl（本分支新增）· Nginx · Docker · Let's Encrypt
-
-### 从旧版仪表盘（v1）迁移
+交付前至少执行：
 
 ```bash
-docker compose down dashboard
-# 把 docker-compose.yml 里的镜像名改成 netbirdio/dashboard:main
-docker compose up -d --force-recreate dashboard
+npm run build
+npx tsc --noEmit
+npm run test:unit
+npm run test:i18n
 ```
 
-用本分支时把镜像名换成 `ghcr.io/supportspark/dashboard:zh-latest`，或按第三节用覆盖文件。
+`npm run lint` 仍包含上游既有的仓库级配置问题，当前不作为本地化同步门禁。端到端和视觉回归测试需要 Docker 测试环境，建议在修改复杂交互或布局时单独运行。
 
----
+## 常见问题
 
-## 十三、许可证
+### 升级后仍显示旧版本？
 
-AGPL-3.0，与上游一致。**对外提供网络服务时须履行 AGPL 的源码提供义务**——本仓库的
-修改本身就是公开的，正常使用不会带来额外负担。
+浏览器缓存了旧 JS bundle。请硬刷新：
+
+```text
+Windows / Linux: Ctrl + Shift + R
+macOS: Cmd + Shift + R
+```
+
+### 界面仍是英文？
+
+点击右上角地球图标切换语言；也可以清除 `NEXT_LOCALE` cookie 后刷新。
+
+### 侧边栏显示 `development`？
+
+手工构建时没有设置 `NEXT_PUBLIC_DASHBOARD_VERSION`。CI 构建会自动写入版本号。
+
+### 登录页和退出页仍为英文？
+
+这两个页面由 `netbird-server` 服务端渲染，不属于 dashboard 仓库，无法通过替换本镜像翻译。
+
+### 某些功能页面不存在？
+
+EDR/MDM、SCIM、流量事件等功能可能需要 NetBird 商业许可。它们是否存在取决于服务端许可，与中文界面无关。详见 [docs/COMMUNITY-VS-COMMERCIAL.md](docs/COMMUNITY-VS-COMMERCIAL.md)。
+
+### AI 助手在哪里？
+
+自托管环境默认不显示 AI 助手。只有设置 `NETBIRD_ASSISTANT_API_ENDPOINT` 并配置可用助手服务后才会出现入口。
+
+## 反馈
+
+- **翻译错误、漏译、中文排版问题**：请在[本仓库提交 Issue](https://github.com/SupportSpark/dashboard/issues)，附带页面路径、语言和截图。
+- **上游功能 bug**：请优先反馈到 [netbirdio/dashboard](https://github.com/netbirdio/dashboard/issues)。
+- **安全问题**：请遵循 [NetBird Security Policy](https://github.com/netbirdio/netbird/security/policy)，不要公开披露漏洞细节。
+
+## 许可证
+
+本项目沿用上游 [AGPL-3.0](LICENSE) 许可证。
+
+通过本软件向外部用户提供网络服务时，需要遵守 AGPL-3.0 对源代码提供的要求。本仓库的本地化修改保持公开。
