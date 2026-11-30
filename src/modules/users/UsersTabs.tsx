@@ -4,15 +4,15 @@ import { Tabs, TabsList, TabsTrigger } from "@components/Tabs";
 import { IconSettings2 } from "@tabler/icons-react";
 import { useGuardedRouter } from "@utils/navigation-guard";
 import { User2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import * as React from "react";
 import { usePermissions } from "@/contexts/PermissionsProvider";
 
 export const USERS_TABS = [
-  { value: "users", href: "/team/users", label: "Users" },
+  { value: "users", href: "/team/users" },
   {
     value: "service-users",
     href: "/team/service-users",
-    label: "Service Users",
   },
 ] as const;
 
@@ -27,6 +27,8 @@ export default function UsersTabs({
   current,
 }: Readonly<{ current: UsersTab }>) {
   const router = useGuardedRouter();
+  const tUsers = useTranslations("users");
+  const tServiceUsers = useTranslations("serviceUsers");
   const { permission } = usePermissions();
   if (!permission.users.read) return null;
 
@@ -44,14 +46,14 @@ export default function UsersTabs({
       <TabsList justify={"start"} className={"px-8"}>
         <TabsTrigger value={"users"} data-testid={"users-tab-users"}>
           <User2 size={16} />
-          Users
+          {tUsers("title")}
         </TabsTrigger>
         <TabsTrigger
           value={"service-users"}
           data-testid={"users-tab-service-users"}
         >
           <IconSettings2 size={16} />
-          Service Users
+          {tServiceUsers("title")}
         </TabsTrigger>
       </TabsList>
     </Tabs>
