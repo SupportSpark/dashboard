@@ -1355,6 +1355,7 @@ export default {
     agentNetworkFocusedViewHelp:
       "启用后，仪表板将只显示与 Agent Network 相关的部分。禁用后可恢复完整仪表板。",
     metrics: "指标",
+    mcp: "MCP",
     enableGroupPropagation: "启用用户组传播",
     groupPropagationHelp: "允许从用户的自动组向节点传播组，共享成员资格信息。",
     enableJwtGroupSync: "启用 JWT 组同步",
@@ -6967,6 +6968,31 @@ export default {
     },
     yes: "是",
     no: "否",
+  },
+  mcp: {
+    description: "连接 AI 助手，以管理您的 NetBird 账户。",
+    disabledMessage: "MCP 已禁用。请在运行管理服务的容器上启用它。",
+    signInUnavailable: "MCP 登录不可用。客户端需要使用个人访问令牌。",
+    openTerminalAndAddServer: "打开终端并添加 NetBird MCP 服务器",
+    startClaudeCodeAndOpenMcpMenu: "启动 Claude Code 并打开 MCP 菜单",
+    selectNetbirdAndSignIn: "选择 `netbird` 并登录",
+    openClaudeConnectors:
+      "在 Claude Desktop 或 claude.ai 中，打开 `Customize` > `Connectors` 并添加自定义连接器",
+    nameItNetbirdAndPasteUrl: "将其命名为 ``NetBird`` 并粘贴此 URL",
+    clickConnectAndSignIn: "点击 `Connect` 并登录 NetBird",
+    signInCodex: "当 Codex 打开浏览器时登录，或自行启动登录流程",
+    addCursorServer: "将 NetBird 服务器添加到 ``~/.cursor/mcp.json``",
+    openCursorMcpSettings:
+      "在 Cursor 中打开 MCP 设置，并为 `netbird` 登录",
+    startVsCodeAndSignIn:
+      "在 VS Code 中启动 `netbird` 服务器，并在提示时登录",
+    signInGeminiCli: "在 Gemini CLI 中登录 NetBird",
+    otherClients: "其他客户端",
+    connectClientTitle: "通过 {client} 连接 NetBird",
+    connectClientDescription:
+      "该客户端将以您的身份登录，并且只能执行您的角色权限允许的操作。请按以下步骤开始。",
+    learnMoreAboutClient: "详细了解如何<link>连接 {client}</link>",
+    done: "完成",
   },
   vnc: {
     connectToPeerViaVnc: "通过 VNC 连接到 {ip}",

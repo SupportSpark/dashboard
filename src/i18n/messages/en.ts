@@ -1437,6 +1437,7 @@ export default {
     agentNetworkFocusedViewHelp:
       "When enabled, the dashboard shows only the Agent Network related sections. Disable it to bring back the full dashboard.",
     metrics: "Metrics",
+    mcp: "MCP",
     enableGroupPropagation: "Enable user group propagation",
     groupPropagationHelp:
       "Allow group propagation from user's auto-groups to peers, sharing membership information.",
@@ -7442,6 +7443,38 @@ export default {
     },
     yes: "Yes",
     no: "No",
+  },
+  mcp: {
+    description: "Connect an AI assistant to manage your NetBird account.",
+    disabledMessage:
+      "MCP is disabled. Enable it on the container that runs management.",
+    signInUnavailable:
+      "MCP sign-in is unavailable. Clients need a personal access token.",
+    openTerminalAndAddServer:
+      "Open your terminal and add the NetBird MCP Server",
+    startClaudeCodeAndOpenMcpMenu:
+      "Start Claude Code and open the MCP menu",
+    selectNetbirdAndSignIn: "Select `netbird` and sign in",
+    openClaudeConnectors:
+      "In Claude Desktop or claude.ai, open `Customize` > `Connectors` and add a custom connector",
+    nameItNetbirdAndPasteUrl: "Name it ``NetBird`` and paste this URL",
+    clickConnectAndSignIn: "Click `Connect` and sign in to NetBird",
+    signInCodex:
+      "Sign in when Codex opens your browser, or start the sign-in yourself",
+    addCursorServer:
+      "Add the NetBird server to ``~/.cursor/mcp.json``",
+    openCursorMcpSettings:
+      "Open the MCP settings in Cursor and sign in for `netbird`",
+    startVsCodeAndSignIn:
+      "Start the `netbird` server in VS Code and sign in when it asks",
+    signInGeminiCli: "In Gemini CLI, sign in to NetBird",
+    otherClients: "Other Clients",
+    connectClientTitle: "Connect NetBird with {client}",
+    connectClientDescription:
+      "The client signs in as you and can only do what your role allows. Follow the steps below to get started.",
+    learnMoreAboutClient:
+      "Learn more about <link>connecting {client}</link>",
+    done: "Done",
   },
   vnc: {
     connectToPeerViaVnc: "Connect to {ip} via VNC",

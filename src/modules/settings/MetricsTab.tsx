@@ -51,7 +51,7 @@ export default function MetricsTab({ account }: Readonly<Props>) {
     <Tabs.Content value={"metrics"}>
       <div className={"p-default py-6 max-w-2xl"}>
         <div>
-          <h1>{t("metrics")}</h1>
+          <h1 className={"mt-0"}>{t("metrics")}</h1>
           <Paragraph className={"block"}>
             {t("metricsDescription")}{" "}
             <InlineLink
