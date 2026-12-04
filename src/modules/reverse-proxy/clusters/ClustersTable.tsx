@@ -49,6 +49,7 @@ const clustersColumns = (
       );
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => <ClustersNameCell cluster={row.original} />,
   },
   {
@@ -69,6 +70,8 @@ const clustersColumns = (
       <span className={"font-medium text-xs"}>{t("featuresColumn")}</span>
     ),
     enableSorting: false,
+    // The feature badges wrap onto more lines when the table runs out of room.
+    meta: { minWidth: 180 },
     cell: ({ row }) => <ClustersFeaturesCell cluster={row.original} />,
   },
   {
@@ -89,6 +92,7 @@ const clustersColumns = (
     id: "actions",
     accessorKey: "address",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <ClustersActionCell cluster={row.original} />,
   },
 ];

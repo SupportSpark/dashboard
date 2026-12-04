@@ -5,6 +5,7 @@ import { VerticalTabs } from "@components/VerticalTabs";
 import {
   AlertOctagonIcon,
   ChartNoAxesCombined,
+  CodeIcon,
   FingerprintIcon,
   FolderGit2Icon,
   KeyRound,
@@ -31,6 +32,7 @@ import ClientSettingsTab from "@/modules/settings/ClientSettingsTab";
 import DangerZoneTab from "@/modules/settings/DangerZoneTab";
 import IdentityProvidersTab from "@/modules/settings/IdentityProvidersTab";
 import LanguageTab from "@/modules/settings/LanguageTab";
+import MCPTab from "@/modules/settings/MCPTab";
 import MetricsTab from "@/modules/settings/MetricsTab";
 import NetworkSettingsTab from "@/modules/settings/NetworkSettingsTab";
 import PermissionsTab from "@/modules/settings/PermissionsTab";
@@ -124,6 +126,10 @@ export default function NetBirdSettings() {
                 <ChartNoAxesCombined size={14} />
                 {t("metrics")}
               </VerticalTabs.Trigger>
+              <VerticalTabs.Trigger value="mcp" data-testid="settings-tab-mcp">
+                <CodeIcon size={14} />
+                MCP
+              </VerticalTabs.Trigger>
             </>
           )}
           <CloudSettingsTabTrigger />
@@ -144,6 +150,7 @@ export default function NetBirdSettings() {
             {account && <ClientSettingsTab account={account} />}
             <LanguageTab />
             {account && <MetricsTab account={account} />}
+            {account && permission.settings.read && <MCPTab />}
             {account && <DangerZoneTab account={account} />}
             <CloudSettingsTabContent />
           </div>

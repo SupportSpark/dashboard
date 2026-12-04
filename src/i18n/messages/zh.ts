@@ -7050,4 +7050,27 @@ export default {
     errUnsupportedCredentials:
       "查看器无法提供此 VNC 服务器要求的凭据类型（{types}）。",
   },
+  mcp: {
+    description: "将 AI 助手连接到您的 NetBird 账户进行管理。",
+    disabled: "MCP 已被禁用。请在运行管理服务的容器上启用。",
+    tokenOnly: "MCP 登录不可用，客户端需要使用个人访问令牌。",
+    connectTitle: "将 NetBird 连接到 {client}",
+    connectDescription:
+      "客户端以您的身份登录，只能执行您的角色允许的操作。按下面的步骤开始。",
+    connectingClient: "连接 {client}",
+    done: "完成",
+    otherClients: "其他客户端",
+    stepAddServer: "打开终端并添加 NetBird MCP Server",
+    stepStartClaude: "启动 Claude Code 并打开 MCP 菜单",
+    stepSelectNetbird: "选择 `netbird` 并登录",
+    stepCustomize:
+      "在 Claude Desktop 或 claude.ai 中打开 `Customize` > `Connectors`，添加自定义连接器",
+    stepNamePasteUrl: "命名为 ``NetBird`` 并粘贴此 URL",
+    stepConnectSignIn: "点击 `Connect` 并登录 NetBird",
+    stepSignInBrowser: "Codex 打开浏览器时登录，或自行发起登录",
+    stepAddJson: "把 NetBird 服务器添加到 ``~/.cursor/mcp.json``",
+    stepOpenSettings: "在 Cursor 中打开 MCP 设置，为 `netbird` 登录",
+    stepStartServer: "在 VS Code 中启动 `netbird` 服务器，提示时登录",
+    stepSignInCli: "在 Gemini CLI 中登录 NetBird",
+  },
 };

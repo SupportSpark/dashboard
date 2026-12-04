@@ -19,6 +19,7 @@ import {
   TableFiltersButton,
 } from "@components/table/TableFilters";
 import GetStartedTest from "@components/ui/GetStartedTest";
+import TextWithTooltip from "@components/ui/TextWithTooltip";
 import { ColumnDef, SortingState } from "@tanstack/react-table";
 import { cn } from "@utils/helpers";
 import {
@@ -58,6 +59,7 @@ const customDomainsColumns = (
       );
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => <CustomDomainNameCell domain={row.original} />,
   },
   {
@@ -77,11 +79,13 @@ const customDomainsColumns = (
         <DataTableHeader column={column}>{t("clusterColumn")}</DataTableHeader>
       );
     },
+    meta: { minWidth: 160 },
     cell: ({ row }) => <CustomDomainClusterCell domain={row.original} />,
   },
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <CustomDomainActionCell domain={row.original} />,
   },
   {
@@ -289,10 +293,14 @@ type CellProps = {
 
 function CustomDomainNameCell({ domain }: Readonly<CellProps>) {
   return (
-    <div className="flex items-center gap-2 ml-2">
-      <GlobeIcon size={14} className="text-nb-gray-200" />
-      <CopyToClipboardText>
-        <span className="font-medium">{domain.domain}</span>
+    <div className="flex items-center gap-2 ml-2 min-w-0">
+      <GlobeIcon size={14} className="text-nb-gray-200 shrink-0" />
+      <CopyToClipboardText className={"min-w-0"}>
+        <TextWithTooltip
+          text={domain.domain}
+          className={"font-medium"}
+          fluid={true}
+        />
       </CopyToClipboardText>
     </div>
   );

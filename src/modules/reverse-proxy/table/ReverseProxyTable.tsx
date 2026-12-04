@@ -57,7 +57,10 @@ const reverseProxyColumns = (
       );
     },
     sortingFn: "text",
-    cell: ({ row }) => <ReverseProxyNameCell reverseProxy={row.original} />,
+    meta: { minWidth: 270 },
+    cell: ({ row }) => (
+      <ReverseProxyNameCell reverseProxy={row.original} fluid={true} />
+    ),
   },
   {
     accessorKey: "mode",
@@ -102,6 +105,7 @@ const reverseProxyColumns = (
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <ReverseProxyActionCell reverseProxy={row.original} />,
   },
   {

@@ -1,4 +1,5 @@
 import FullTooltip from "@components/FullTooltip";
+import { cn } from "@utils/helpers";
 import { AlertTriangle, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -48,10 +49,15 @@ export const usePeerIssueIcon = (peer: Peer): React.ReactNode | null => {
     if (isAnyIntegrationEnabled) {
       return (
         <FullTooltip
-          interactive={false}
+          contentClassName={"p-0 border-0"}
           content={
             <div className={"max-w-xs text-xs"}>
-              <div>
+              <div
+                className={cn(
+                  "px-4 py-2.5 border border-nb-gray-920",
+                  peer.disapproval_reason && "border-b-0",
+                )}
+              >
                 {t("notCompliantIssueTooltip", {
                   integrationName: activeIntegrationName,
                 })}

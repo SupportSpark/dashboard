@@ -7535,4 +7535,31 @@ export default {
     errUnsupportedCredentials:
       "This VNC server asked for credentials the viewer cannot supply ({types}).",
   },
+  mcp: {
+    description: "Connect an AI assistant to manage your NetBird account.",
+    disabled:
+      "MCP is disabled. Enable it on the container that runs management.",
+    tokenOnly:
+      "MCP sign-in is unavailable. Clients need a personal access token.",
+    connectTitle: "Connect NetBird with {client}",
+    connectDescription:
+      "The client signs in as you and can only do what your role allows. Follow the steps below to get started.",
+    connectingClient: "Connecting {client}",
+    done: "Done",
+    otherClients: "Other Clients",
+    stepAddServer: "Open your terminal and add the NetBird MCP Server",
+    stepStartClaude: "Start Claude Code and open the MCP menu",
+    stepSelectNetbird: "Select `netbird` and sign in",
+    stepCustomize:
+      "In Claude Desktop or claude.ai, open `Customize` > `Connectors` and add a custom connector",
+    stepNamePasteUrl: "Name it ``NetBird`` and paste this URL",
+    stepConnectSignIn: "Click `Connect` and sign in to NetBird",
+    stepSignInBrowser:
+      "Sign in when Codex opens your browser, or start the sign-in yourself",
+    stepAddJson: "Add the NetBird server to ``~/.cursor/mcp.json``",
+    stepOpenSettings: "Open the MCP settings in Cursor and sign in for `netbird`",
+    stepStartServer:
+      "Start the `netbird` server in VS Code and sign in when it asks",
+    stepSignInCli: "In Gemini CLI, sign in to NetBird",
+  },
 };
