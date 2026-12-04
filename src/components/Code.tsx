@@ -70,7 +70,7 @@ export default function Code({
         <button
           type={"button"}
           onClick={handleCopy}
-          aria-label={"Copy to clipboard"}
+          aria-label={t("copyToClipboard")}
           className={
             "absolute right-0 top-0 pt-3 pr-3 cursor-pointer z-10 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netbird"
           }

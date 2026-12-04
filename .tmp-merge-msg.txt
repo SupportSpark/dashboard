@@ -1,0 +1,20 @@
+Merge origin/i18n-zh: fold in the scheduled sync and the README rewrite
+
+The nightly sync merged upstream up to 91ec5a39 (four of these six commits) and
+pushed while this merge was being resolved, and two documentation commits landed
+on top of it. Integrating them here keeps a single linear history instead of a
+forced push.
+
+The four conflicting files are the ones this branch had just translated (MCPTab,
+McpClientModal, mcp.ts, the SSH page). Upstream's code was already in this tree -
+91ec5a39 is an ancestor - so the translated side is the superset and was kept.
+
+Both sides had also added an `mcp` namespace to the catalogs, with the same
+English and Chinese values under different key names: the other side used
+disabledMessage/signInUnavailable/openTerminalAndAddServer and so on, this side
+disabled/tokenOnly/stepAddServer. No file references the other side's names any
+more, so that block is dropped and the key set the components actually call
+stays.
+
+Also picks up "fix(i18n): localize users and service users tabs" from the other
+side, which the UsersTabs change here depends on.

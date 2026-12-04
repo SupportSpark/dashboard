@@ -1355,6 +1355,7 @@ export default {
     agentNetworkFocusedViewHelp:
       "启用后，仪表板将只显示与 Agent Network 相关的部分。禁用后可恢复完整仪表板。",
     metrics: "指标",
+    mcp: "MCP",
     enableGroupPropagation: "启用用户组传播",
     groupPropagationHelp: "允许从用户的自动组向节点传播组，共享成员资格信息。",
     enableJwtGroupSync: "启用 JWT 组同步",

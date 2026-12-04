@@ -1437,6 +1437,7 @@ export default {
     agentNetworkFocusedViewHelp:
       "When enabled, the dashboard shows only the Agent Network related sections. Disable it to bring back the full dashboard.",
     metrics: "Metrics",
+    mcp: "MCP",
     enableGroupPropagation: "Enable user group propagation",
     groupPropagationHelp:
       "Allow group propagation from user's auto-groups to peers, sharing membership information.",

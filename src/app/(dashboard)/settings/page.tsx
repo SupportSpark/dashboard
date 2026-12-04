@@ -128,7 +128,7 @@ export default function NetBirdSettings() {
               </VerticalTabs.Trigger>
               <VerticalTabs.Trigger value="mcp" data-testid="settings-tab-mcp">
                 <CodeIcon size={14} />
-                MCP
+                {t("mcp")}
               </VerticalTabs.Trigger>
             </>
           )}
