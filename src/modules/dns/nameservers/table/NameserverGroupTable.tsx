@@ -51,7 +51,8 @@ const getColumns = (t: (key: string, values?: any) => string, tCommon: (key: str
       return <DataTableHeader column={column}>{tCommon("name")}</DataTableHeader>;
     },
     sortingFn: "text",
-    cell: ({ row }) => <NameserverNameCell ns={row.original} />,
+    meta: { minWidth: 240 },
+    cell: ({ row }) => <NameserverNameCell ns={row.original} fluid={true} />,
   },
   {
     accessorKey: "description",
@@ -103,6 +104,7 @@ const getColumns = (t: (key: string, values?: any) => string, tCommon: (key: str
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ cell }) => <NameserverActionCell ns={cell.row.original} />,
   },
 ];

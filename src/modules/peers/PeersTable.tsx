@@ -122,7 +122,7 @@ const PeersTableColumns = (
       return <DataTableHeader column={column}>{t("name")}</DataTableHeader>;
     },
     sortingFn: "text",
-    meta: { minWidth: 280 },
+    meta: { minWidth: 280, className: "group/name-cell" },
     cell: ({ row }) => <PeerNameCell peer={row.original} fluid={true} />,
   },
   {

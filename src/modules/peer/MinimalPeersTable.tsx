@@ -49,7 +49,8 @@ function useMinimalPeersTableColumns(
           return <DataTableHeader column={column}>{t("name")}</DataTableHeader>;
         },
         sortingFn: "text",
-        cell: ({ row }) => <PeerNameCell peer={row.original} />,
+        meta: { minWidth: 280, className: "group/name-cell" },
+        cell: ({ row }) => <PeerNameCell peer={row.original} fluid={true} />,
       },
       {
         id: "connected",
@@ -62,23 +63,30 @@ function useMinimalPeersTableColumns(
       },
       {
         id: "user_name",
-        accessorFn: (peer) => (peer.user ? peer.user?.name : tCommon("unknown")),
+        accessorFn: (peer) =>
+          peer.user ? peer.user?.name : tCommon("unknown"),
       },
       {
         id: "user_email",
-        accessorFn: (peer) => (peer.user ? peer.user?.email : tCommon("unknown")),
+        accessorFn: (peer) =>
+          peer.user ? peer.user?.email : tCommon("unknown"),
       },
       {
         accessorKey: "dns_label",
         header: ({ column }) => {
-          return <DataTableHeader column={column}>{t("address")}</DataTableHeader>;
+          return (
+            <DataTableHeader column={column}>{t("address")}</DataTableHeader>
+          );
         },
-        cell: ({ row }) => <PeerAddressCell peer={row.original} />,
+        meta: { minWidth: 300 },
+        cell: ({ row }) => <PeerAddressCell peer={row.original} fluid={true} />,
       },
       {
         accessorKey: "last_seen",
         header: ({ column }) => {
-          return <DataTableHeader column={column}>{t("lastSeen")}</DataTableHeader>;
+          return (
+            <DataTableHeader column={column}>{t("lastSeen")}</DataTableHeader>
+          );
         },
         sortingFn: "datetime",
         cell: ({ row }) => <PeerLastSeenCell peer={row.original} />,

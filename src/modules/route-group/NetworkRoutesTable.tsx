@@ -54,9 +54,12 @@ function GroupedRouteTableColumns(
     {
       accessorKey: "network_id",
       header: ({ column }) => {
-        return <DataTableHeader column={column}>{t("colName")}</DataTableHeader>;
+        return (
+          <DataTableHeader column={column}>{t("colName")}</DataTableHeader>
+        );
       },
       sortingFn: "text",
+      meta: { minWidth: 240 },
       cell: ({ row }) => <GroupedRouteNameCell groupedRoute={row.original} />,
     },
     {
@@ -99,7 +102,9 @@ function GroupedRouteTableColumns(
     {
       accessorKey: "network",
       header: ({ column }) => {
-        return <DataTableHeader column={column}>{t("colNetwork")}</DataTableHeader>;
+        return (
+          <DataTableHeader column={column}>{t("colNetwork")}</DataTableHeader>
+        );
       },
       cell: ({ row }) => (
         <GroupedRouteNetworkRangeCell
@@ -112,7 +117,9 @@ function GroupedRouteTableColumns(
       id: "type",
       accessorFn: (row) => row.is_using_route_groups,
       header: ({ column }) => {
-        return <DataTableHeader column={column}>{t("colType")}</DataTableHeader>;
+        return (
+          <DataTableHeader column={column}>{t("colType")}</DataTableHeader>
+        );
       },
       sortingFn: "text",
       cell: ({ row }) => <GroupedRouteTypeCell groupedRoute={row.original} />,
@@ -122,7 +129,9 @@ function GroupedRouteTableColumns(
       accessorKey: "high_availability_count",
       header: ({ column }) => {
         return (
-          <DataTableHeader column={column}>{t("colHighAvailability")}</DataTableHeader>
+          <DataTableHeader column={column}>
+            {t("colHighAvailability")}
+          </DataTableHeader>
         );
       },
       cell: ({ row }) => (
@@ -133,6 +142,7 @@ function GroupedRouteTableColumns(
     {
       accessorKey: "id",
       header: "",
+      meta: { fit: true },
       cell: ({ row }) => <GroupedRouteActionCell groupedRoute={row.original} />,
     },
   ];
@@ -279,9 +289,11 @@ export default function NetworkRoutesTable({
         renderExpandedRow={(row) => {
           const data = cloneDeep(row);
           return (
-            <GroupRouteProvider groupedRoute={data}>
-              <RouteTable row={data} />
-            </GroupRouteProvider>
+            <div className={"w-0 min-w-full"}>
+              <GroupRouteProvider groupedRoute={data}>
+                <RouteTable row={data} />
+              </GroupRouteProvider>
+            </div>
           );
         }}
         getStartedCard={

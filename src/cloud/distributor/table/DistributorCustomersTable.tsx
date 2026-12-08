@@ -6,6 +6,7 @@ import DataTableHeader from "@components/table/DataTableHeader";
 import DataTableRefreshButton from "@components/table/DataTableRefreshButton";
 import { DataTableRowsPerPage } from "@components/table/DataTableRowsPerPage";
 import GetStartedTest from "@components/ui/GetStartedTest";
+import TextWithTooltip from "@components/ui/TextWithTooltip";
 import { ColumnDef, SortingState } from "@tanstack/react-table";
 import { PlusCircle, ReceiptTextIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
@@ -47,6 +48,7 @@ const CustomersTableColumns = (
     header: ({ column }) => (
       <DataTableHeader column={column}>{td("customer")}</DataTableHeader>
     ),
+    meta: { minWidth: 240 },
     cell: ({ row }) => <CustomerNameCell customer={row.original} />,
   },
   {
@@ -59,12 +61,18 @@ const CustomersTableColumns = (
     header: ({ column }) => (
       <DataTableHeader column={column}>{td("customerId")}</DataTableHeader>
     ),
+    meta: { minWidth: 150 },
     cell: ({ row }) =>
       row.original.reseller_customer_id ? (
-        <CopyToClipboardText message={td("customerIdCopied")}>
-          <span className={"text-sm text-nb-gray-300 font-mono"}>
-            {row.original.reseller_customer_id}
-          </span>
+        <CopyToClipboardText
+          message={td("customerIdCopied")}
+          className={"min-w-0"}
+        >
+          <TextWithTooltip
+            text={row.original.reseller_customer_id}
+            className={"text-sm text-nb-gray-300 font-mono"}
+            fluid={true}
+          />
         </CopyToClipboardText>
       ) : (
         <EmptyRow />
@@ -90,6 +98,7 @@ const CustomersTableColumns = (
     id: "actions",
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <CustomerActionCell customer={row.original} />,
   },
 ];

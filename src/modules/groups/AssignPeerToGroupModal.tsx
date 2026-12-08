@@ -358,6 +358,7 @@ export function PeersTableColumns(
   return [
     {
       id: "select",
+      meta: { fit: true },
       header: ({ table, column }) => (
         <div className={"min-w-[20px] max-w-[20px]"}>
           <Checkbox
@@ -388,8 +389,9 @@ export function PeersTableColumns(
         return <DataTableHeader column={column}>{t("name")}</DataTableHeader>;
       },
       sortingFn: "text",
+      meta: { minWidth: 280 },
       cell: ({ row }) => (
-        <PeerNameCell peer={row.original} linkToPeer={false} />
+        <PeerNameCell peer={row.original} linkToPeer={false} fluid={true} />
       ),
     },
     {
@@ -418,9 +420,12 @@ export function PeersTableColumns(
     {
       accessorKey: "dns_label",
       header: ({ column }) => {
-        return <DataTableHeader column={column}>{tPeers("address")}</DataTableHeader>;
+        return (
+          <DataTableHeader column={column}>{tPeers("address")}</DataTableHeader>
+        );
       },
-      cell: ({ row }) => <PeerAddressCell peer={row.original} />,
+      meta: { minWidth: 300 },
+      cell: ({ row }) => <PeerAddressCell peer={row.original} fluid={true} />,
     },
     {
       accessorKey: "group_name_strings",

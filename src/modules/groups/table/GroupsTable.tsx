@@ -53,6 +53,7 @@ export function GroupsTableColumns(
   return [
     {
       id: "select",
+      meta: { fit: true },
       header: ({ table }) => (
         <div className={"min-w-[20px] max-w-[20px]"}>
           <Checkbox
@@ -63,8 +64,12 @@ export function GroupsTableColumns(
                 ? "indeterminate"
                 : false
             }
-            onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-            disabled={!table.getRowModel().rows.some((row) => row.getCanSelect())}
+            onCheckedChange={(value) =>
+              table.toggleAllPageRowsSelected(!!value)
+            }
+            disabled={
+              !table.getRowModel().rows.some((row) => row.getCanSelect())
+            }
             aria-label={tCommon("selectAllGroups")}
           />
         </div>
@@ -75,7 +80,9 @@ export function GroupsTableColumns(
         return (
           <div className={"min-w-[20px] max-w-[20px]"}>
             <FullTooltip
-              content={<div className={"text-xs max-w-xs"}>{disabledReason}</div>}
+              content={
+                <div className={"text-xs max-w-xs"}>{disabledReason}</div>
+              }
               interactive={false}
               disabled={canSelect || !disabledReason}
             >
@@ -98,6 +105,7 @@ export function GroupsTableColumns(
       header: ({ column }) => {
         return <DataTableHeader column={column}>{t("name")}</DataTableHeader>;
       },
+      meta: { minWidth: 240 },
       cell: ({ row }) => {
         const in_use = !!row.getValue("in_use");
         return (
@@ -165,7 +173,9 @@ export function GroupsTableColumns(
         return (
           <DataTableHeader
             column={column}
-            tooltip={<div className={"text-xs normal-case"}>{t("policies")}</div>}
+            tooltip={
+              <div className={"text-xs normal-case"}>{t("policies")}</div>
+            }
           >
             <AccessControlIcon size={12} />
           </DataTableHeader>
@@ -187,7 +197,9 @@ export function GroupsTableColumns(
         return (
           <DataTableHeader
             column={column}
-            tooltip={<div className={"text-xs normal-case"}>{t("resources")}</div>}
+            tooltip={
+              <div className={"text-xs normal-case"}>{t("resources")}</div>
+            }
           >
             <Layers3Icon size={12} />
           </DataTableHeader>
@@ -278,7 +290,9 @@ export function GroupsTableColumns(
           <DataTableHeader
             column={column}
             center={true}
-            tooltip={<div className={"text-xs normal-case"}>{t("setupKeys")}</div>}
+            tooltip={
+              <div className={"text-xs normal-case"}>{t("setupKeys")}</div>
+            }
           >
             <SetupKeysIcon size={12} />
           </DataTableHeader>
@@ -306,9 +320,13 @@ export function GroupsTableColumns(
     {
       accessorKey: "id",
       header: "",
+      meta: { fit: true },
       cell: ({ row }) => (
         <GroupProvider group={row.original} isDetailPage={false}>
-          <GroupsActionCell group={row.original} inUse={row.getValue("in_use")} />
+          <GroupsActionCell
+            group={row.original}
+            inUse={row.getValue("in_use")}
+          />
         </GroupProvider>
       ),
     },

@@ -49,6 +49,7 @@ function useServiceUsersTableColumns(
           return <DataTableHeader column={column}>{t("name")}</DataTableHeader>;
         },
         sortingFn: "text",
+        meta: { minWidth: 240 },
         cell: ({ row }) => <ServiceUserNameCell user={row.original} />,
       },
       {
@@ -82,6 +83,7 @@ function useServiceUsersTableColumns(
         accessorKey: "id",
         header: "",
         sortingFn: "text",
+        meta: { fit: true },
         cell: ({ row }) => (
           <UserActionCell user={row.original} serviceUser={true} />
         ),

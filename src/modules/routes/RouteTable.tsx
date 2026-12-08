@@ -29,9 +29,12 @@ function RouteTableColumns(
     {
       accessorKey: "network_id",
       header: ({ column }) => {
-        return <DataTableHeader column={column}>{t("colName")}</DataTableHeader>;
+        return (
+          <DataTableHeader column={column}>{t("colName")}</DataTableHeader>
+        );
       },
       sortingFn: "text",
+      meta: { minWidth: 240 },
       cell: ({ row }) => <RoutePeerCell route={row.original} />,
     },
     {
@@ -54,7 +57,9 @@ function RouteTableColumns(
     {
       accessorKey: "metric",
       header: ({ column }) => {
-        return <DataTableHeader column={column}>{t("colMetric")}</DataTableHeader>;
+        return (
+          <DataTableHeader column={column}>{t("colMetric")}</DataTableHeader>
+        );
       },
       cell: ({ row }) => <RouteMetricCell metric={row.original.metric} />,
       sortingFn: "alphanumeric",
@@ -65,7 +70,7 @@ function RouteTableColumns(
       enableSorting: false,
       // The grouped route rows are the widest table in the dashboard, so the
       // toggle column waits for a larger viewport than in the other tables.
-      meta: { className: ENABLED_COLUMN_CLASS["2xl"] },
+      meta: { className: ENABLED_COLUMN_CLASS["2xl"], fit: true },
       header: ({ column }) => (
         <DataTableHeader column={column} sorting={false}>
           Active
@@ -118,6 +123,7 @@ function RouteTableColumns(
       id: "actions",
       accessorKey: "id",
       header: "",
+      meta: { fit: true },
       cell: ({ row }) => <RouteActionCell route={row.original} />,
     },
   ];

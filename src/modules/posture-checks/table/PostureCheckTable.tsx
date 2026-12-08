@@ -51,7 +51,10 @@ const Columns: ColumnDef<PostureCheck>[] = [
       const tCommon = useTranslations("common");
       return <DataTableHeader column={column}>{tCommon("name")}</DataTableHeader>;
     },
-    cell: ({ row }) => <PostureCheckNameCell check={row.original} />,
+    meta: { minWidth: 240 },
+    cell: ({ row }) => (
+      <PostureCheckNameCell check={row.original} fluid={true} />
+    ),
   },
   {
     id: "active",
@@ -79,6 +82,7 @@ const Columns: ColumnDef<PostureCheck>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <PostureCheckActionCell check={row.original} />,
   },
 ];

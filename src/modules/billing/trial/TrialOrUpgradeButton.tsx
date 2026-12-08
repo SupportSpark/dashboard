@@ -13,6 +13,7 @@ import { useTrial } from "@/cloud/cloud-hooks/useTrial";
 import { useLoggedInUser } from "@/contexts/UsersProvider";
 import { PlanTier } from "@/interfaces/Subscription";
 import { useAgentNetworkMode } from "@/modules/agent-network/useAgentNetworkMode";
+import { getLicenseUrl } from "@/modules/billing/trial/licenseUrl";
 
 type Props = {
   plan?: PlanTier;
@@ -91,9 +92,7 @@ export const TrialOrUpgradeButton = ({
           className={"w-full"}
           disabled={canUpgrade}
           content={
-            <div className={"text-xs max-w-sm"}>
-              {t("planUpdatedCooldown")}
-            </div>
+            <div className={"text-xs max-w-sm"}>{t("planUpdatedCooldown")}</div>
           }
         >
           <Button
@@ -122,7 +121,9 @@ export const TrialOrUpgradeButton = ({
         <div
           className={cn(
             "text-[0.7rem] mt-2 text-center leading-none",
-            variant === "white" ? "text-neutral-800 dark:text-white" : "text-nb-gray-300",
+            variant === "white"
+              ? "text-neutral-800 dark:text-white"
+              : "text-nb-gray-300",
             !canUpgrade && "opacity-40",
             !isOwnerOrAdmin && "opacity-50",
           )}
@@ -132,7 +133,9 @@ export const TrialOrUpgradeButton = ({
       </div>
     );
   };
-  if (!isNetBirdCloud()) return <SelfHostedUpgradeButton variant={variant} />;
+
+  if (!isNetBirdCloud())
+    return <SelfHostedUpgradeButton variant={variant} feature={feature} />;
   if (!isOwnerOrAdmin) return <RegularUserContent />;
   if (!isTrialAvailable) return <PlansAndBillingButton />;
   if (!offerTrial) return <PlansAndBillingButton />;
@@ -142,17 +145,14 @@ export const TrialOrUpgradeButton = ({
 
 export const SelfHostedUpgradeButton = ({
   variant = "primary",
+  feature,
 }: {
   variant?: "primary" | "white";
+  feature?: keyof typeof PlanFeatures;
 }) => {
   const t = useTranslations("billing");
   const { only: agentNetworkOnly } = useAgentNetworkMode();
-  // Agent Network-only deployments point at the Agent Network pricing page
-  // (tagged so the visit is attributable); the regular self-hosted product
-  // keeps the on-prem pricing anchor.
-  const href = agentNetworkOnly
-    ? "https://netbird.ai/pricing?utm_source=dashboard_oss"
-    : "https://netbird.io/pricing#on-prem";
+  const href = getLicenseUrl({ feature, agentNetworkOnly });
   return (
     <div className={"relative top-1 min-w-[160px]"}>
       <a

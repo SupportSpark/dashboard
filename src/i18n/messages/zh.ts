@@ -1329,6 +1329,14 @@ export default {
     versionCustomPlaceholder: "例如：0.52.2",
     forceAutomaticUpdates: "强制自动更新",
     forceAutomaticUpdatesHelp: "启用后，更新将在后台自动安装，无需用户交互。",
+    postQuantumKeyExchange: "抗量子密钥交换",
+    postQuantumHelp:
+      "设置节点连接的最低 ML-KEM 模式。客户端会在这项设置与本地设置中取更严格的一方。宽松模式在双方都支持时使用 ML-KEM；严格模式要求所有连接都使用它，因此不支持 ML-KEM 的节点将无法连接。需要 NetBird <version>v0.85.0</version> 或更高版本。",
+    postQuantumStrictWarning:
+      "严格模式下，节点无法连接到未启用 ML-KEM 的节点，包括尚不支持该功能的客户端。启用严格模式前，请确认所有客户端都支持 ML-KEM。",
+    pqModeOff: "关闭",
+    pqModePermissive: "宽松",
+    pqModeStrict: "严格",
     automaticUpdatesWarning:
       "启用自动更新将在更新过程中重启 NetBird 客户端，可能暂时中断活动连接。在生产环境中请谨慎使用。",
     exposeServicesFromCli: "通过 CLI 暴露服务",

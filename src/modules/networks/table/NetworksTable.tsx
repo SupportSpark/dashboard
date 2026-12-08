@@ -52,7 +52,8 @@ export const NetworkTableColumns = (
       <DataTableHeader column={column}>{t("title")}</DataTableHeader>
     ),
     sortingFn: "text",
-    cell: ({ row }) => <NetworkNameCell network={row.original} />,
+    meta: { minWidth: 220, className: "group/name-cell" },
+    cell: ({ row }) => <NetworkNameCell network={row.original} fluid={true} />,
   },
   {
     accessorKey: "description",
@@ -88,6 +89,7 @@ export const NetworkTableColumns = (
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <NetworkActionCell network={row.original} />,
   },
 ];

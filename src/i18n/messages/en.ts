@@ -1409,6 +1409,14 @@ export default {
     forceAutomaticUpdates: "Force Automatic Updates",
     forceAutomaticUpdatesHelp:
       "When enabled, updates are installed automatically in the background without user interaction.",
+    postQuantumKeyExchange: "Post-Quantum Key Exchange",
+    postQuantumHelp:
+      "Set the minimum ML-KEM mode for peer connections. Clients run the stricter of this and their local setting. Permissive uses ML-KEM where both peers support it; Strict requires it for every connection, so peers without ML-KEM can''t connect. Requires NetBird <version>v0.85.0</version> or later.",
+    postQuantumStrictWarning:
+      "In strict mode, peers cannot reach peers that do not run ML-KEM, including clients that do not support it yet. Make sure all clients support ML-KEM before enabling strict mode.",
+    pqModeOff: "Off",
+    pqModePermissive: "Permissive",
+    pqModeStrict: "Strict",
     automaticUpdatesWarning:
       "Enabling automatic updates will restart the NetBird client during updates, which can temporarily disrupt active connections. Use with caution in production environments.",
     exposeServicesFromCli: "Expose Services from CLI",

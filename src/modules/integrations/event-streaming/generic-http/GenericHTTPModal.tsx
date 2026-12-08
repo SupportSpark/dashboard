@@ -167,7 +167,7 @@ export function GenericHTTPModalContent({
       config: {
         url: config.url,
         headers,
-        body_template: customBodyTemplate ? bodyTemplate : undefined,
+        body_template: customBodyTemplate ? bodyTemplate : "",
       },
     };
 

@@ -29,6 +29,7 @@ const getColumns = (t: (key: string, values?: any) => string, tCommon: (key: str
     header: ({ column }) => {
       return <DataTableHeader column={column}>{t("hostname")}</DataTableHeader>;
     },
+    meta: { minWidth: 200 },
     cell: ({ row }) => <DNSRecordNameCell record={row.original} />,
   },
   {
@@ -36,6 +37,7 @@ const getColumns = (t: (key: string, values?: any) => string, tCommon: (key: str
     header: ({ column }) => {
       return <DataTableHeader column={column}>{t("contentColumn")}</DataTableHeader>;
     },
+    meta: { minWidth: 200 },
     cell: ({ row }) => <DNSRecordContentCell record={row.original} />,
   },
   {
@@ -48,6 +50,7 @@ const getColumns = (t: (key: string, values?: any) => string, tCommon: (key: str
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <DNSRecordActionCell record={row.original} />,
   },
 ];

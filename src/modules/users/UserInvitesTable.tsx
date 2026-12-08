@@ -190,11 +190,7 @@ function InviteGroupCell({ invite }: { invite: UserInvite }) {
   }
 
   return (
-    <MultipleGroups
-      groups={foundGroups}
-      label={t("autoAssignedGroups")}
-      countOnly={true}
-    />
+    <MultipleGroups groups={foundGroups} label={t("autoAssignedGroups")} />
   );
 }
 
@@ -418,7 +414,9 @@ function useInvitesTableColumns(
       {
         accessorKey: "expired",
         header: ({ column }) => {
-          return <DataTableHeader column={column}>{t("status")}</DataTableHeader>;
+          return (
+            <DataTableHeader column={column}>{t("status")}</DataTableHeader>
+          );
         },
         sortingFn: "basic",
         cell: ({ row }) => <InviteStatusCell invite={row.original} />,
@@ -426,7 +424,9 @@ function useInvitesTableColumns(
       {
         accessorKey: "auto_groups",
         header: ({ column }) => {
-          return <DataTableHeader column={column}>{t("groups")}</DataTableHeader>;
+          return (
+            <DataTableHeader column={column}>{t("groups")}</DataTableHeader>
+          );
         },
         sortingFn: "text",
         cell: ({ row }) => <InviteGroupCell invite={row.original} />,
@@ -434,7 +434,9 @@ function useInvitesTableColumns(
       {
         accessorKey: "expires_at",
         header: ({ column }) => {
-          return <DataTableHeader column={column}>{t("expires")}</DataTableHeader>;
+          return (
+            <DataTableHeader column={column}>{t("expires")}</DataTableHeader>
+          );
         },
         sortingFn: "datetime",
         cell: ({ row }) => (
