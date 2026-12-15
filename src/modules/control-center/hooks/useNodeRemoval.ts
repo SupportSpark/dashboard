@@ -17,8 +17,12 @@ const GROUP_NODE_TYPES = new Set<string>([
 export function useNodeRemoval() {
   const t = useTranslations("controlCenter");
   const { removeGroups, removeNodeWithEdges } = useDraftGroupActions();
-  const { trackDeletePolicy, trackDeleteProvider, trackDeleteAgentPolicy } =
-    useDraftChangeset();
+  const {
+    trackDeletePolicy,
+    trackDeleteProvider,
+    trackDeleteAgentPolicy,
+    trackDeleteExitNode,
+  } = useDraftChangeset();
 
   const removeAgentNodeFromCanvas = useCallback(
     (node: Node) => {
@@ -40,6 +44,23 @@ export function useNodeRemoval() {
       removeNodeWithEdges(node.id);
     },
     [trackDeleteProvider, trackDeleteAgentPolicy, removeNodeWithEdges, t],
+  );
+
+  // A draft exit node leaves the draft with its card; an existing one only
+  // leaves the canvas, taking the policies pointing at it along (Delete is
+  // what deletes it).
+  const removeExitNodeFromCanvas = useCallback(
+    (node: Node) => {
+      const data = node.data as { id?: string; name?: string };
+      if (data?.id?.startsWith("new-")) {
+        trackDeleteExitNode({
+          exitNodeId: data.id,
+          name: data.name ?? t("unnamedExitNode"),
+        });
+      }
+      removeNodeWithEdges(node.id);
+    },
+    [trackDeleteExitNode, removeNodeWithEdges, t],
   );
 
   // Off the canvas a policy authorizes nothing, so it deploys as a deletion.
@@ -104,6 +125,10 @@ export function useNodeRemoval() {
           removeAgentNodeFromCanvas(node);
           return;
         }
+        if (node.type === NodeType.ExitNodeNode) {
+          removeExitNodeFromCanvas(node);
+          return;
+        }
         removeNodeWithEdges(node.id);
       });
     },
@@ -112,6 +137,7 @@ export function useNodeRemoval() {
       removeGroups,
       removePolicyFromCanvas,
       removeAgentNodeFromCanvas,
+      removeExitNodeFromCanvas,
       removeNodeWithEdges,
     ],
   );

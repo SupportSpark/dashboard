@@ -1159,6 +1159,36 @@ export default function ActivityDescription({ event }: Props) {
       </div>
     );
 
+  if (event.activity_code == "exit.node.create")
+    return (
+      <div className={"inline"}>
+        {t.rich("desc_exit_node_create", {
+          name: m.name,
+          Value: (chunks) => <Value>{chunks}</Value>,
+        })}
+      </div>
+    );
+
+  if (event.activity_code == "exit.node.update")
+    return (
+      <div className={"inline"}>
+        {t.rich("desc_exit_node_update", {
+          name: m.name,
+          Value: (chunks) => <Value>{chunks}</Value>,
+        })}
+      </div>
+    );
+
+  if (event.activity_code == "exit.node.delete")
+    return (
+      <div className={"inline"}>
+        {t.rich("desc_exit_node_delete", {
+          name: m.name,
+          Value: (chunks) => <Value>{chunks}</Value>,
+        })}
+      </div>
+    );
+
   if (event.activity_code == "network.create")
     return (
       <div className={"inline"}>

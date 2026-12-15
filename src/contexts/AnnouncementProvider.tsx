@@ -11,34 +11,14 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { useMSP } from "@/cloud/msp/contexts/MSPProvider";
 import { trialExpiresInfo, usageLimitInfo } from "@/contexts/BillingProvider";
 import { usePermissions } from "@/contexts/PermissionsProvider";
 
 const config = loadConfig();
 
-const ANNOUNCEMENTS_URL =
-  "https://raw.githubusercontent.com/netbirdio/dashboard/main/announcements.json";
+const ANNOUNCEMENTS_URL = "https://pkgs.netbird.io/announcements.json";
 const STORAGE_KEY = "netbird-announcements";
 const CACHE_DURATION_MS = 30 * 60 * 1000;
-
-// MSP only. A factory rather than a module-scope constant: the banner copy is
-// translated, and `t` is a React hook that only exists inside a component.
-const initialMSPAnnouncements = (
-  t: (key: string) => string,
-  tCommon: (key: string) => string,
-): Announcement[] => [
-  {
-    tag: t("mspTagNew"),
-    text: t("mspHuntressText"),
-    link: "https://docs.netbird.io/manage/access-control/endpoint-detection-and-response/huntress-edr",
-    linkText: tCommon("learnMore"),
-    variant: "default",
-    isExternal: true,
-    closeable: true,
-    isCloudOnly: true,
-  },
-];
 
 interface AnnouncementStore {
   timestamp: number;
@@ -146,25 +126,19 @@ export default function AnnouncementProvider({ children }: Readonly<Props>) {
   const [announcements, setAnnouncements] = useState<AnnouncementInfo[]>();
   const [measuredHeight, setMeasuredHeight] = useState(0);
   const { isRestricted } = usePermissions();
-  const { isMSPInTenantContext, isMSPInMSPContext, isMspInfoLoading } =
-    useMSP();
-  const t = useTranslations("announcements");
-  const tCommon = useTranslations("common");
+  // The two billing banners are translated factories, so they are built here
+  // inside the component rather than at module scope.
   const tBilling = useTranslations("billingProvider");
   const fetchingRef = useRef(false);
 
   useEffect(() => {
     if (announcements !== undefined || isRestricted || fetchingRef.current)
       return;
-    if (isMspInfoLoading) return;
 
     fetchingRef.current = true;
 
     getRemoteAnnouncements()
       .then(({ announcements: remoteAnnouncements, closedAnnouncements }) => {
-        const isCloud = isNetBirdCloud();
-
-        // Start with remote announcements
         let allAnnouncements: AnnouncementInfo[] = remoteAnnouncements.map(
           (a) => {
             const hash = md5(a.text).toString();
@@ -176,23 +150,8 @@ export default function AnnouncementProvider({ children }: Readonly<Props>) {
           },
         );
 
-        // Add MSP announcements if in MSP context
-        if (isMSPInTenantContext || isMSPInMSPContext) {
-          const mspAnnouncements = initialMSPAnnouncements(t, tCommon)
-            .filter((a) => !a.isCloudOnly || isCloud)
-            .map((a) => {
-              const hash = md5(a.text).toString();
-              return {
-                ...a,
-                hash,
-                isOpen: !closedAnnouncements.includes(hash),
-              };
-            });
-          allAnnouncements.unshift(...mspAnnouncements);
-        }
-
         // The operator's own announcement for this deployment
-        // (NETBIRD_ANNOUNCEMENT) stays up ahead of the remote and MSP ones;
+        // (NETBIRD_ANNOUNCEMENT) stays up ahead of the remote ones;
         // only the billing warnings below, when they open, come before it.
         const deployment = deploymentAnnouncement(config.announcement);
         if (deployment) {
@@ -204,33 +163,22 @@ export default function AnnouncementProvider({ children }: Readonly<Props>) {
         }
 
         // Add billing announcements (initially closed, opened by BillingProvider)
-        const trialExpires = trialExpiresInfo(tBilling);
         allAnnouncements.unshift({
-          ...trialExpires,
-          hash: md5(trialExpires.text).toString(),
+          ...trialExpiresInfo(tBilling),
+          hash: md5(trialExpiresInfo(tBilling).text).toString(),
           isOpen: false,
         });
 
-        const usageLimit = usageLimitInfo(tBilling);
         allAnnouncements.unshift({
-          ...usageLimit,
-          hash: md5(usageLimit.text).toString(),
+          ...usageLimitInfo(tBilling),
+          hash: md5(usageLimitInfo(tBilling).text).toString(),
           isOpen: false,
         });
 
         setAnnouncements(allAnnouncements);
       })
       .finally(() => (fetchingRef.current = false));
-  }, [
-    announcements,
-    isRestricted,
-    isMspInfoLoading,
-    isMSPInTenantContext,
-    isMSPInMSPContext,
-    t,
-    tCommon,
-    tBilling,
-  ]);
+  }, [announcements, isRestricted, tBilling]);
 
   const closeAnnouncement = (hash: string) => {
     if (!announcements) return;
