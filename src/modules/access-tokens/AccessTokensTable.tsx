@@ -98,6 +98,8 @@ export default function AccessTokensTable({ user }: Readonly<Props>) {
       <Card className={"mt-5 w-full"}>
         {tokens && tokens.length > 0 ? (
           <DataTable
+            id="access-tokens"
+            showColumnSettings
             text={t("accessTokens")}
             tableClassName={"mt-0"}
             minimal={true}

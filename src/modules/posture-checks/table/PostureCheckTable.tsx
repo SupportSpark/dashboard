@@ -186,6 +186,8 @@ export default function PostureCheckTable({
       >
         <PoliciesProvider>
           <DataTable
+            id="posture-checks"
+            showColumnSettings
             headingTarget={headingTarget}
             isLoading={isLoading}
             text={t("postureCheck")}

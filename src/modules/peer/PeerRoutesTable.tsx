@@ -99,6 +99,8 @@ export default function PeerRoutesTable({
   return (
     <>
       <DataTable
+        id="peer-routes"
+        showColumnSettings
         wrapperComponent={Card}
         wrapperProps={{
           className: cn("w-full"),

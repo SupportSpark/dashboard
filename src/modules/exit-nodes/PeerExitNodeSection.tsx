@@ -62,6 +62,8 @@ const PeerExitNodeSectionContent = ({ peer }: Readonly<Props>) => {
       </div>
 
       <DataTable
+        id="peer-exit-nodes"
+        showColumnSettings
         wrapperComponent={Card}
         wrapperProps={{ className: "w-full" }}
         text={t("tableTitle")}

@@ -316,6 +316,10 @@ export default {
     noResultsDescription:
       "We couldn't find any results. Please try a different search term or change your filters.",
     rowsPerPage: "Rows per page",
+    tableSettings: "Table settings",
+    columnsAndRowsPerPage: "Columns and rows per page",
+    moveColumn: "Move {column}",
+    showColumn: "Show {column}",
     previous: "Previous",
     next: "Next",
     resetFilters: "Reset Filters & Search",

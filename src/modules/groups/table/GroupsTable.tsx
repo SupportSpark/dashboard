@@ -123,6 +123,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "users_count",
+      meta: { label: t("users") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -146,6 +147,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "peers_count",
+      meta: { label: t("peers") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -169,6 +171,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "policies_count",
+      meta: { label: t("policies") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -193,6 +196,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "resources_count",
+      meta: { label: t("resources") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -217,6 +221,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "routes_count",
+      meta: { label: t("routes") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -239,6 +244,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "nameservers_count",
+      meta: { label: t("nameservers") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -263,6 +269,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "zones_count",
+      meta: { label: t("zones") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -285,6 +292,7 @@ export function GroupsTableColumns(
     },
     {
       accessorKey: "setup_keys_count",
+      meta: { label: t("setupKeys") },
       header: ({ column }) => {
         return (
           <DataTableHeader
@@ -427,6 +435,8 @@ export default function GroupsTable({ headingTarget }: Readonly<Props>) {
         onCanceled={() => setSelectedRows({})}
       />
       <DataTable
+        id="groups"
+        showColumnSettings
         headingTarget={headingTarget}
         rowSelection={selectedRows}
         setRowSelection={setSelectedRows}
