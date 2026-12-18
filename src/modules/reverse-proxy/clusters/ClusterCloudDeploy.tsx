@@ -177,7 +177,11 @@ type HetznerServerType = {
   name: string;
   cores: number;
   memory: number;
-  deprecated: boolean;
+  locations?: {
+    name: string;
+    available: boolean;
+    deprecation: object | null;
+  }[];
 };
 
 type HetznerCatalog = {
@@ -188,13 +192,16 @@ type HetznerCatalog = {
 };
 
 // fetchHetznerCatalog loads the current locations, server types, and
-// per-location availability from the Hetzner API, excluding deprecated
-// server types, so the dropdowns always offer valid combinations.
-const fetchHetznerCatalog = async (token: string): Promise<HetznerCatalog> => {
+// per-location availability from the Hetzner API, excluding server types that
+// are deprecated or sold out in a location, so the dropdowns always offer
+// valid combinations.
+export const fetchHetznerCatalog = async (
+  token: string,
+): Promise<HetznerCatalog> => {
   const headers = { Authorization: `Bearer ${token}` };
-  const [typesRes, dcsRes, keysRes] = await Promise.all([
+  const [typesRes, locationsRes, keysRes] = await Promise.all([
     fetch("https://api.hetzner.cloud/v1/server_types?per_page=50", { headers }),
-    fetch("https://api.hetzner.cloud/v1/datacenters?per_page=50", { headers }),
+    fetch("https://api.hetzner.cloud/v1/locations?per_page=50", { headers }),
     fetch("https://api.hetzner.cloud/v1/ssh_keys?per_page=50", { headers }),
   ]);
   const typesBody = await typesRes.json().catch(() => null);
@@ -204,10 +211,11 @@ const fetchHetznerCatalog = async (token: string): Promise<HetznerCatalog> => {
         `Hetzner API error (HTTP ${typesRes.status})`,
     );
   }
-  const dcsBody = await dcsRes.json().catch(() => null);
-  if (!dcsRes.ok) {
+  const locationsBody = await locationsRes.json().catch(() => null);
+  if (!locationsRes.ok) {
     throw new Error(
-      dcsBody?.error?.message ?? `Hetzner API error (HTTP ${dcsRes.status})`,
+      locationsBody?.error?.message ??
+        `Hetzner API error (HTTP ${locationsRes.status})`,
     );
   }
   const keysBody = await keysRes.json().catch(() => null);
@@ -217,32 +225,32 @@ const fetchHetznerCatalog = async (token: string): Promise<HetznerCatalog> => {
     );
   }
 
-  const serverTypes = ((typesBody?.server_types ?? []) as HetznerServerType[])
-    .filter((t) => !t.deprecated)
-    .sort((a, b) => a.memory - b.memory || a.cores - b.cores);
+  const serverTypes = (
+    (typesBody?.server_types ?? []) as HetznerServerType[]
+  ).sort((a, b) => a.memory - b.memory || a.cores - b.cores);
 
-  type Datacenter = {
-    location?: { name?: string; city?: string; country?: string };
-    server_types?: { available?: number[] };
-  };
-  const locationLabels = new Map<string, string>();
   const availableTypeIds: Record<string, number[]> = {};
-  for (const dc of (dcsBody?.datacenters ?? []) as Datacenter[]) {
-    const name = dc.location?.name;
-    if (!name) continue;
-    locationLabels.set(
-      name,
-      `${dc.location?.city}, ${dc.location?.country} (${name})`,
-    );
-    const ids = new Set(availableTypeIds[name] ?? []);
-    for (const id of dc.server_types?.available ?? []) {
-      ids.add(id);
+  for (const type of serverTypes) {
+    for (const location of type.locations ?? []) {
+      if (!location.available || location.deprecation) continue;
+      (availableTypeIds[location.name] ??= []).push(type.id);
     }
-    availableTypeIds[name] = Array.from(ids);
   }
 
-  const locations = Array.from(locationLabels.entries())
-    .map(([name, label]) => ({ name, label }))
+  // Skip locations without an orderable server type, so picking one never
+  // leads to an empty server type list.
+  const locations = (
+    (locationsBody?.locations ?? []) as {
+      name: string;
+      city: string;
+      country: string;
+    }[]
+  )
+    .filter((l) => availableTypeIds[l.name])
+    .map((l) => ({
+      name: l.name,
+      label: `${l.city}, ${l.country} (${l.name})`,
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const sshKeys = (
@@ -791,9 +799,7 @@ const DigitalOceanDeploy = ({
         domain={domain}
         onRegistered={onRegistered}
         ipPendingNote={
-          isDeploying
-            ? t("dropletProvisioningNote")
-            : t("dropletIpTimeoutNote")
+          isDeploying ? t("dropletProvisioningNote") : t("dropletIpTimeoutNote")
         }
       >
         <div>
