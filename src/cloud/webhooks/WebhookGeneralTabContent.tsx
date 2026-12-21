@@ -12,12 +12,15 @@ type Props = {
   value: WebhookConfig;
   urlHelpText?: string;
   mask?: boolean;
+  // Extra fields shown below the authentication settings.
+  children?: React.ReactNode;
 };
 
 export function WebhookGeneralTabContent({
   value,
   urlHelpText,
   mask,
+  children,
 }: Readonly<Props>) {
   const t = useTranslations("webhooks");
   return (
@@ -43,6 +46,7 @@ export function WebhookGeneralTabContent({
         {t("authHelpText")}
       </HelpText>
       <AuthenticationSettings value={value} mask={mask} />
+      {children}
     </TabsContent>
   );
 }
