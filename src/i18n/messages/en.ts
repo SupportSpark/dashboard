@@ -1598,6 +1598,9 @@ export default {
     deleteIdentityProviderTitle: "Delete '{name}'?",
     idpNameDefaultOidc: "Generic OIDC",
     peerApprovalIntegrationFallback: "Integration",
+    peerLoginAccountPicker: "Show Account Picker on Peer Login",
+    peerLoginAccountPickerHelp:
+      "Let users pick their account at the identity provider <br></br>instead of pre-filling it. Required for Microsoft Entra ID.",
     uniquePeerHostnames: "Unique Peer Hostnames",
     uniquePeerHostnamesHelp:
       "By default, a peer registering or being renamed with a hostname that is already in use receives an IP-based suffix on its DNS label.",

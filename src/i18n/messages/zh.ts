@@ -1501,6 +1501,9 @@ export default {
     deleteIdentityProviderTitle: "删除“{name}”？",
     idpNameDefaultOidc: "通用 OIDC",
     peerApprovalIntegrationFallback: "Integration",
+    peerLoginAccountPicker: "在节点登录时显示账户选择器",
+    peerLoginAccountPickerHelp:
+      "允许用户在身份提供商处选择账户，<br></br>而不是预先填写账户。Microsoft Entra ID 需要此设置。",
     uniquePeerHostnames: "节点主机名唯一",
     uniquePeerHostnamesHelp:
       "默认情况下，节点以已被占用的主机名注册或重命名时，其 DNS 标签会自动追加基于 IP 的后缀。",

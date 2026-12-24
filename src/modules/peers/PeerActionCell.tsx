@@ -23,7 +23,6 @@ import {
   TimerResetIcon,
   Trash2,
 } from "lucide-react";
-import { isExitNodesEnabled } from "@utils/netbird";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import React, { useMemo, useState } from "react";
@@ -32,7 +31,6 @@ import { useBypass, useBypassedPeers } from "@/cloud/edr/useBypass";
 import { usePeer } from "@/contexts/PeerProvider";
 import { usePermissions } from "@/contexts/PermissionsProvider";
 import { useDialog } from "@/contexts/DialogProvider";
-import { ExitNodeDropdownButton } from "@/modules/exit-node/ExitNodeDropdownButton";
 import PeerExitNodeModal from "@/modules/exit-nodes/PeerExitNodeModal";
 import { PeerExitNodeMenuItem } from "@/modules/exit-nodes/PeerExitNodeMenuItem";
 import { useIntegrations } from "@/modules/integrations/edr/useIntegrations";
@@ -314,14 +312,10 @@ export default function PeerActionCell() {
             </DropdownMenuItem>
           )}
 
-          {isExitNodesEnabled() ? (
-            <PeerExitNodeMenuItem
-              peer={peer}
-              onSelect={() => setExitNodeModal(true)}
-            />
-          ) : (
-            <ExitNodeDropdownButton peer={peer} />
-          )}
+          <PeerExitNodeMenuItem
+            peer={peer}
+            onSelect={() => setExitNodeModal(true)}
+          />
 
           <DropdownMenuSeparator />
 
@@ -337,13 +331,11 @@ export default function PeerActionCell() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      {isExitNodesEnabled() && (
-        <PeerExitNodeModal
-          peerId={peer.id}
-          open={exitNodeModal}
-          onClose={() => setExitNodeModal(false)}
-        />
-      )}
+      <PeerExitNodeModal
+        peerId={peer.id}
+        open={exitNodeModal}
+        onClose={() => setExitNodeModal(false)}
+      />
     </div>
   );
 }

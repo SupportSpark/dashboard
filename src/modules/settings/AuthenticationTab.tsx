@@ -30,6 +30,7 @@ import {
   KeyRound,
   ShieldUserIcon,
   TimerResetIcon,
+  UsersRoundIcon,
 } from "lucide-react";
 import React, { useState } from "react";
 import { useSWRConfig } from "swr";
@@ -106,6 +107,11 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
     }
   });
 
+  // Account picker on peer SSO login
+  const [selectAccount, setSelectAccount] = useState<boolean>(
+    account.settings?.peer_login_select_account_enabled ?? false,
+  );
+
   // Peer Expiration
   const [
     loginExpiration,
@@ -146,6 +152,7 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
     peerInactivityExpiresIn,
     peerInactivityExpireInterval,
     isLocalMFAEnabled,
+    selectAccount,
   ]);
 
   const saveChanges = async () => {
@@ -173,6 +180,7 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
               user_approval_required: userApprovalRequired,
             },
             local_mfa_enabled: isLocalMFAEnabled,
+            peer_login_select_account_enabled: selectAccount,
           },
         } as Account)
         .then(() => {
@@ -187,6 +195,7 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
             peerInactivityExpiresIn,
             peerInactivityExpireInterval,
             isLocalMFAEnabled,
+            selectAccount,
           ]);
         }),
       loadingMessage: t("savingAuthenticationSettings"),
@@ -389,6 +398,29 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
                 helpText={<>{t("requireLoginHelp")}</>}
               />
             </div>
+          </div>
+
+          <div
+            className={"flex flex-col"}
+            data-auth-setting={"peer-login-select-account"}
+          >
+            <FancyToggleSwitch
+              value={selectAccount}
+              onChange={setSelectAccount}
+              data-testid={"peer-login-select-account"}
+              label={
+                <>
+                  <UsersRoundIcon size={15} />
+                  {t("peerLoginAccountPicker")}
+                </>
+              }
+              helpText={
+                <>
+                  {t.rich("peerLoginAccountPickerHelp", { br: () => <br /> })}
+                </>
+              }
+              disabled={!permission.settings.update}
+            />
           </div>
         </div>
       </div>

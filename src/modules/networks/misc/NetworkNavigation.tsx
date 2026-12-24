@@ -4,13 +4,11 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import NetworkRoutesIcon from "@/assets/icons/NetworkRoutesIcon";
 import { usePermissions } from "@/contexts/PermissionsProvider";
-import { useExitNodePermissions } from "@/modules/exit-nodes/useExitNodePermissions";
 import { NETWORKS_ACTIVE_ROUTES } from "@/modules/navigation/sections";
 
 export const NetworkNavigation = () => {
   const t = useTranslations("navigation");
   const { permission } = usePermissions();
-  const exitNodePermission = useExitNodePermissions();
   return (
     <SidebarItem
       icon={<NetworkRoutesIcon />}
@@ -42,7 +40,7 @@ export const NetworkNavigation = () => {
         isChild
         href={"/exit-nodes"}
         exactPathMatch={true}
-        visible={exitNodePermission.read}
+        visible={permission.routes.read}
       />
       <SidebarItem
         label={t("routes")}
